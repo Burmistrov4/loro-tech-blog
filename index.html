@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LoroTech - Desarrollo Web Moderno</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Blog de desarrollo web moderno con HTML, CSS, JS y SEO">
+    <meta name="author" content="Lorenzo Valentín Roca Burmistrow">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TechBlog">
+    <meta property="og:description" content="Aprende desarrollo web moderno">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Skip link -->
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container">
+
+        <a href="#inicio" class="logo">⚡ LoroTech</a>
+
+        <!-- MENU TOGGLE -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- NAV -->
+        <nav class="nav" id="mainMenu">
+            <a href="#inicio">Inicio</a>
+            <a href="#articulos">Artículos</a>
+            <a href="#tutoriales">Tutoriales</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <!-- THEME -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+            🌙
+        </button>
+
+        <!-- READER MODE -->
+        <button id="readerMode" class="reader-toggle" aria-label="Modo lectura">
+            📖
+        </button>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="container">
+
+        <h1>Aprende Desarrollo Web Moderno</h1>
+
+        <p>
+            HTML5 • CSS3 • JavaScript • SEO • Accesibilidad
+        </p>
+
+        <!-- SEARCH -->
+        <input type="text" id="searchInput" placeholder="Buscar artículos...">
+
+    </div>
+</section>
+
+<!-- MAIN -->
+<main id="contenido-principal">
+
+    <!-- FILTERS -->
+    <section class="filters">
+        <button data-category="ALL">Todos</button>
+        <button data-category="HTML">HTML</button>
+        <button data-category="CSS">CSS</button>
+        <button data-category="JS">JS</button>
+        <button data-category="SEO">SEO</button>
+    </section>
+
+    <!-- ARTICLES -->
+    <section id="articulos">
+
+        <div id="articlesContainer"></div>
+
+    </section>
+
+    <!-- TUTORIALES -->
+    <section id="tutoriales" class="reveal">
+        <h2>Guías y Tutoriales Rápidos</h2>
+        <div class="tutorials-grid">
+            <div class="tutorial-card">
+                <span class="tuto-icon">🚀</span>
+                <h3>Flexbox en 5 Minutos</h3>
+                <p>Domina las propiedades indispensables de alineación y distribución de ejes sin complicarte.</p>
+                <a href="#" class="btn-tuto">Empezar Guía</a>
+            </div>
+
+            <div class="tutorial-card">
+                <span class="tuto-icon">🛠️</span>
+                <h3>Git & GitHub Práctico</h3>
+                <p>Los comandos esenciales que necesitas para salvar tu código, hacer commits y resolver conflictos.</p>
+                <a href="#" class="btn-tuto">Empezar Guía</a>
+            </div>
+
+            <div class="tutorial-card">
+                <span class="tuto-icon">🔍</span>
+                <h3>Guía de Accesibilidad</h3>
+                <p>Cómo usar correctamente los atributos ARIA y asegurar que tu web sea usable para todos.</p>
+                <a href="#" class="btn-tuto">Empezar Guía</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASIDE -->
+    <aside>
+        <h3>Categorías</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>SEO</li>
+        </ul>
+
+        <h3>Newsletter</h3>
+        <input type="email" id="emailInput" placeholder="Tu correo">
+        <button id="subscribeBtn">Suscribirse</button>
+        <p id="msg"></p>
+
+        <h3>Publicidad</h3>
+        <div class="ad">Banner 300x250</div>
+    </aside>
+
+</main>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" class="back-top" aria-label="Volver arriba">
+    ↑
+</button>
+
+<!-- FOOTER -->
+<footer id="contacto">
+    <div class="container">
+
+        <h2>LoroTech Blog</h2>
+
+        <p>Lorenzo Valentín Roca Burmistrow</p>
+
+        <p>📧 lorenzoroca333@gmail.com</p>
+
+        <p>💻 github.com/Burmistrov4</p>
+
+        <p>© 2026 - Todos los derechos reservados</p>
+
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

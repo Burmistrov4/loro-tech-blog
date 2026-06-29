@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyendo Artículo - LoroTech</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la lectura del artículo */
+        .article-view {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .article-view h1 { color: var(--primary); margin-bottom: 10px; font-size: 2.5rem; }
+        .article-view .meta-full { color: var(--text-light); margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        .article-view p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; }
+        .btn-volver { display: inline-block; margin-top: 30px; padding: 10px 20px; background: var(--text-light); color: white; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="index.html" class="logo">⚡ LoroTech</a>
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="article-view" id="lectorArticulo">
+        <h2>Cargando artículo...</h2>
+    </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+    // Script específico para leer el artículo basado en la URL
+    document.addEventListener("DOMContentLoaded", () => {
+        // Obtenemos el ID de la URL (ej: articulo.html?id=3)
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = parseInt(urlParams.get('id'));
+        
+        const contenedor = document.getElementById('lectorArticulo');
+        
+        // Buscamos el artículo en la base de datos de tu script.js
+        const articuloEncontrado = LoroTech.data.find(a => a.id === articleId);
+
+        if (articuloEncontrado) {
+            contenedor.innerHTML = `
+                <span class="tag">${articuloEncontrado.category}</span>
+                <h1>${articuloEncontrado.title}</h1>
+                <p class="meta-full">Escrito por <strong>${articuloEncontrado.author}</strong> el ${articuloEncontrado.date}</p>
+                <div class="contenido-texto">
+                    <p>${articuloEncontrado.content}</p>
+                    <p><em>(lorem ipsum dolor sit amet, consectetur adipiscing elit.</em></p>
+                </div>
+                <a href="index.html" class="btn-volver">⬅ Volver al Inicio</a>
+            `;
+            document.title = articuloEncontrado.title + " - LoroTech";
+        } else {
+            contenedor.innerHTML = `
+                <h1>Artículo no encontrado</h1>
+                <p>Parece que el enlace está roto o el artículo fue eliminado.</p>
+                <a href="index.html" class="btn-volver">⬅ Volver al Inicio</a>
+            `;
+        }
+    });
+</script>
+
+</body>
+</html>
